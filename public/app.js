@@ -2,6 +2,7 @@
 // every phone can tick checklists and enter scores. State lives in the Room Durable Object.
 import {MOD_EDS, MODS, POOLS, PHASES, PHASE_BONUS, AREA_POINTS, mode, boardN, participants, units, turnOrder, total, standings, tieNeeds, emptyScore, configError} from './logic.js';
 import {BOOKS, MOD_INFO, POOL_NAMES, setupList, phaseStart, phaseEnd, roundNotes, summary} from './steps.js';
+import {stepPictures} from './pieces.js';
 import {morph, esc} from './dom.js';
 
 const $ = s => document.querySelector(s);
@@ -36,7 +37,7 @@ const seg = (act, key, options, value, dis = '') => `<div class="seg" role="grou
 function checklist(items, store, kind, dis) {
   return `<ul class="steps">${items.map(x => {
     const on = !!store[x.id];
-    return `<li class="${on ? 'done' : ''}${x.warn ? ' warn' : ''}${x.optional ? ' optional' : ''}" data-k="${kind}-${x.id}"><label><input type="checkbox" data-check="${esc(x.id)}" data-kind="${kind}" ${on ? 'checked' : ''} ${dis}><span class="tick" aria-hidden="true"></span><span class="txt">${x.text}</span></label>${tag(x)}</li>`;
+    return `<li class="${on ? 'done' : ''}${x.warn ? ' warn' : ''}${x.optional ? ' optional' : ''}" data-k="${kind}-${x.id}"><label><input type="checkbox" data-check="${esc(x.id)}" data-kind="${kind}" ${on ? 'checked' : ''} ${dis}><span class="tick" aria-hidden="true"></span><span class="txt">${x.text}</span></label>${tag(x)}${stepPictures(x, S.config)}</li>`;
   }).join('')}</ul>`;
 }
 
@@ -88,7 +89,7 @@ function landing() {
    </section>
    <nav class="tiles">
     <a class="teachgo" href="/teach"><img src="/img/teach/castle.webp" alt=""><span><b>第一次玩？4 分钟讲规则</b><small>照着念就能开局，点术语看图</small></span><i>›</i></a>
-    <a class="lookup" href="/tiles.html"><img src="/img/teach/monastery.webp" alt=""><span><b>板块速查</b><small>查修道院、建筑和盾徽</small></span><i>›</i></a>
+    <a class="lookup" href="/tiles.html"><img src="/img/teach/monastery.webp" alt=""><span><b>板块速查</b><small>查修道院、建筑、盾徽和配件</small></span><i>›</i></a>
     <a class="tile" href="/guide.html"><img src="/img/teach/ship.webp" alt=""><b>新手教程</b></a>
     <a class="tile" href="/guide.html#mistakes"><img src="/img/teach/dice.webp" alt=""><b>易错规则</b></a>
     <a class="tile" href="/history.html"><img src="/img/teach/vpmarker.webp" alt=""><b>往期对局</b></a>
@@ -142,7 +143,7 @@ function setup() {
    ${m === 'multi' && !c.team ? `<h3>起始玩家</h3>${seg('config', 'first', ps.map((p, i) => [i, esc(p.name)]), c.first, dis)}<button type="button" class="small" data-act="order" ${dis}>手指轮盘定先手 ›</button>
    <p class="note">也可以照规则书掷骰（点数最大的先手），再在这里点他的名字。</p>` : ''}</section>
   <section class="card" id="checklist"><button type="button" class="fold" data-act="fold" aria-expanded="${ui.prepOpen}"><h2>开局清单</h2><span class="count">${done} / ${all.length}</span></button>
-   ${ui.prepOpen ? `<p class="note">按顺序摆。勾选会同步给全桌；不勾也能开始。</p>${items.map(sec => `<h3>${sec.title}</h3>${checklist(sec.items, S.checks, 'setup', anyone())}`).join('')}` : ''}</section>
+   ${ui.prepOpen ? `<p class="note">点图放大，勾选同步给全桌。不勾也能开始。</p>${items.map(sec => `<h3>${sec.title}</h3>${checklist(sec.items, S.checks, 'setup', anyone())}`).join('')}` : ''}</section>
   <div class="cta"><button class="primary wide" data-act="begin" ${dis}>摆好了，开始 A 阶段</button>
    <button class="linkish" data-act="direct" ${dis}>不记阶段，直接去终局计分 ›</button></div>`;
 }

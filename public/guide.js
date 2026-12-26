@@ -1,4 +1,5 @@
 // Tutorial page: renders guide.md (copied from tools/讲解稿.md) and faq.json, with a keyword search.
+import {picture} from './pieces.js';
 import {esc} from './dom.js';
 const $ = s => document.querySelector(s);
 const r = new URLSearchParams(location.search).get('r');
@@ -12,7 +13,9 @@ function lessons(md) {
     const [head, ...lines] = block.split('\n'), m = head.match(/^(.*?)\s*\{#(\w+)\}$/);
     const items = lines.filter(l => l.startsWith('- ')).map(l => `<li>${esc(l.slice(2))}</li>`).join('');
     const src = lines.find(l => l.startsWith('> '));
-    out.push({id: m[2], title: m[1], html: `<section class="card lesson" id="${m[2]}"><h2>${esc(m[1])}</h2><ul>${items}</ul>${src ? `<p class="src">${esc(src.slice(2))}</p>` : ''}</section>`});
+    const ids = m[2] === 'setup' ? ['worker', 'silver', 'goods'] : m[2] === 'expansions' ? ['vine', 'depot'] : [];
+    const gallery = ids.length ? `<p class="note">特别典藏版规则书 · 点图放大</p><div class="parts preview">${ids.map(id => picture('se', id)).join('')}</div>` : '';
+    out.push({id: m[2], title: m[1], html: `<section class="card lesson" id="${m[2]}"><h2>${esc(m[1])}</h2>${gallery}<ul>${items}</ul>${src ? `<p class="src">${esc(src.slice(2))}</p>` : ''}</section>`});
   }
   return out;
 }

@@ -3,7 +3,7 @@
 // leaves the fine rulings to the rules assistant. Terms in {text|id} open a note with a picture cropped from the official
 // Special Edition rulebook (img/teach/<icon>.webp); the 「问」 buttons and each note's 「问规则助手」 ask the rules assistant
 // (chat.js) straight away. Older editions differ in a few places; those are the last 注意事项, not a separate mode.
-const ICON = (id, cls = '') => id ? `<img class="ico ${cls}" src="/img/teach/${id}.webp" alt="">` : '';
+const ICON = (id, cls = '') => id ? `<img class="ico ${cls}" src="/img/${id === 'whiteDie' ? 'pieces/se' : 'teach'}/${id}.webp" alt="">` : '';
 
 // id: name, where you see it on the table, what it means. icon: a picture in img/teach/.
 const TERMS = {
@@ -20,7 +20,7 @@ const TERMS = {
   region: { name: '区域', icon: 'duchy', where: '公国版图上相连的同色格子。', what: '把一块区域铺满，立刻按格数得分，再加当前阶段的奖励。' },
   town: { name: '城镇', icon: 'buildings', where: '公国版图上相连的浅褐色格子。', what: '放建筑的地方。同一个城镇里，每种建筑只能有一座。' },
   dice: { name: '骰子', icon: 'dice', where: '每人 2 颗自己颜色的骰子。', what: '每颗做一个行动。点数决定去哪个补给区拿、放进公国哪个数字的格子、卖哪种货物。' },
-  white: { name: '白骰', icon: 'dice', where: '一颗白色骰子，在起始玩家手里。', what: '只决定这一轮的货物放到哪个补给区。不能用来行动，也不能用工人改。' },
+  white: { name: '白骰', icon: 'whiteDie', where: '一颗白色骰子，在起始玩家手里。', what: '只决定这一轮的货物放到哪个补给区。不能用来行动，也不能用工人改。' },
   start: { name: '起始玩家', icon: 'order', where: '回合顺位轨上最前面的人；同一格叠着时，最上面的人。', what: '每轮第一个行动，并且掷白骰放货物。放船只会让你在顺位轨上前进。' },
   order: { name: '回合顺位', icon: 'order', where: '主版图右边的回合顺位轨，每人一个塔形标记。', what: '越靠前越先行动，同一格里上面的先。放船只时前进一格，叠在那一格最上面。' },
   worker: { name: '工人', icon: 'worker', where: '浅绿色板块，印着 +1 / −1，放在玩家版图左边。', what: '每个让一颗骰子点数加 1 或减 1，1 和 6 可以互改，可以连用好几个。用工人不算行动。终局每 2 个得 1 分。' },
@@ -146,7 +146,7 @@ document.getElementById('teach').innerHTML = `
   <a class="button primary big tgo" href="/">讲完了，去建房间</a>
   <h2 class="tih" id="icons">图标速查<small>点图标看解释</small></h2>
   ${GROUPS.map(([g, ids]) => `<div class="card tgrid"><h3>${g}</h3><div>${ids.map(id => `<button type="button" class="tic" data-t="${id}">${ICON(TERMS[id].icon)}<span>${TERMS[id].name}</span></button>`).join('')}</div></div>`).join('')}
-  <footer class="tfoot">依据简中特别典藏版规则 · 图片截自特别典藏版官方英文规则书（<a href="${RULEBOOK}" target="_blank" rel="noopener">原文</a>），版权归 Ravensburger 与 Awaken Realms 所有 · 非官方玩家工具</footer>`;
+  <footer class="tfoot">依据简中特别典藏版规则 · 图标截自特别典藏版官方英文规则书（<a href="${RULEBOOK}" target="_blank" rel="noopener">原文</a>），英文规则书版权标注见第 28 页（2022 Realms Distribution），游戏美术归原权利方 · 非官方玩家工具</footer>`;
 
 // The note for a term: a sheet from the bottom with the picture, where it is and what it means.
 const sheet = document.createElement('div');
