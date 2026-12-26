@@ -1,4 +1,4 @@
-// Rules assistant: a floating button (bottom right) that opens a chat panel. Answers stream from /api/chat.
+// Rules assistant: a rules button that opens a chat panel. Answers stream from /api/chat.
 const SUGGEST = ['3 人局每阶段补几块六角片？', '工人能把 6 改成 1 吗？', '卖货得几分？', '平局怎么判？'];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
@@ -26,6 +26,8 @@ document.body.insertAdjacentHTML('beforeend', `
 const $c = s => document.querySelector(s);
 const fab = $c('.cfab'), panel = $c('.cpanel'), log = $c('.clog'), form = $c('.cin'), box = form.querySelector('textarea'), sendBtn = form.querySelector('button');
 const open = on => { panel.classList.toggle('hidden', !on); fab.classList.toggle('hidden', on); if (on) box.focus(); };
+// Keep the rules button beside search as the catalog scrolls.
+document.querySelector('.catalog .filters')?.append(fab);
 fab.onclick = () => open(true);
 window.askRules = q => { open(true); ask(q); };   // the teach page's 「问」 buttons
 $c('.cx').onclick = () => open(false);

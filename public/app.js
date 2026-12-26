@@ -77,22 +77,21 @@ setInterval(() => { if (ws?.readyState === 1) ws.send('ping'); }, 25000);
 function landing() {
   const rooms = ui.rooms.map(r => `<a class="room" href="/?r=${r.code}"><b class="rcode">${r.code}</b><span class="rinfo"><span>${esc(r.players.join('、'))}</span><small>${esc(summary(r.config))}</small></span><span class="chip ${r.stage === 'over' ? '' : 'live'}">${r.stage === 'play' ? PHASES[r.phase] + ' 阶段' : STAGE[r.stage] || '对局中'}</span></a>`).join('');
   return `<header class="hero"><a class="back-nav" href="https://boardgame.leisurecat.cloud">‹ 全部游戏</a><a class="back-nav rate-nav" href="https://boardgame.leisurecat.cloud/?rate=castles-of-burgundy&back=${encodeURIComponent(location.href)}">★ 写评价</a>
-  <img class="cover" src="/img/cover.jpg" width="128" height="162" alt="勃艮第城堡：特别典藏版简体中文版官方封面">
-  <h1>勃艮第城堡助手</h1><p class="motto">按人数告诉你怎么摆、每阶段补什么</p></header>
+  <div class="estate"><img class="cover" src="/img/cover.jpg" width="128" height="162" alt="勃艮第城堡：特别典藏版简体中文版官方封面">
+  <div><h1>勃艮第城堡助手</h1><p class="motto">开局布置 · 阶段补货 · 终局计分</p></div></div></header>
   <main class="landing">
    <section class="card entry">
     <button class="primary big" data-act="create" ${ui.busy ? 'disabled' : ''}>建一个房间</button>
-    <p class="note center">建好后把房间码告诉同桌，大家看同一份清单。</p>
-    <div class="or"><span>或者输入房间码加入</span></div>
-    <form id="join" class="join"><label class="sr-only" for="joinCode">房间码</label><input id="joinCode" placeholder="房间码" maxlength="4" required autocapitalize="characters" autocomplete="off"><button class="dark">加入</button></form>
+    <p class="note center">把房间码告诉同桌，一起勾选开局清单。</p>
+    <form id="join" class="join"><label class="sr-only" for="joinCode">房间码</label><input id="joinCode" placeholder="输入房间码" maxlength="4" required autocapitalize="characters" autocomplete="off"><button class="dark">加入</button></form>
     <button class="linkish" data-act="quick">已经摆好了？直接去终局计分 ›</button>
    </section>
-   <a class="teachgo" href="/teach"><span class="hexico" style="--h:var(--wine)">讲</span><span><b>第一次玩？4 分钟讲规则</b>照着念就能开局，不懂的词点一下</span><i>›</i></a>
    <nav class="tiles">
-    <a class="tile" href="/guide.html"><span class="hexico" style="--h:var(--castle)">教</span><span><b>新手教程</b><small>流程、计分、易错点</small></span></a>
-    <a class="tile" href="/tiles.html"><span class="hexico" style="--h:var(--mon)">查</span><span><b>板块速查</b><small>修道院、建筑、盾徽</small></span></a>
-    <a class="tile" href="/guide.html#mistakes"><span class="hexico" style="--h:var(--river)">错</span><span><b>易错规则</b><small>附规则书页码</small></span></a>
-    <a class="tile" href="/history.html"><span class="hexico" style="--h:var(--pasture)">录</span><span><b>往期对局</b><small>战绩与存档</small></span></a>
+    <a class="teachgo" href="/teach"><img src="/img/teach/castle.webp" alt=""><span><b>第一次玩？4 分钟讲规则</b><small>照着念就能开局，点术语看图</small></span><i>›</i></a>
+    <a class="lookup" href="/tiles.html"><img src="/img/teach/monastery.webp" alt=""><span><b>板块速查</b><small>查修道院、建筑和盾徽</small></span><i>›</i></a>
+    <a class="tile" href="/guide.html"><img src="/img/teach/ship.webp" alt=""><b>新手教程</b></a>
+    <a class="tile" href="/guide.html#mistakes"><img src="/img/teach/dice.webp" alt=""><b>易错规则</b></a>
+    <a class="tile" href="/history.html"><img src="/img/teach/vpmarker.webp" alt=""><b>往期对局</b></a>
    </nav>
    <section class="rooms"><h2>最近的房间</h2>${rooms || '<p class="empty">还没有房间。</p>'}</section>
    <footer>非官方的线下辅助工具，需要实体游戏。<br>封面与游戏版权归原出版方。</footer>

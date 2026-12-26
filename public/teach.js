@@ -141,7 +141,7 @@ document.getElementById('teach').innerHTML = `
     <h2 class="h"><span><i>✓</i>注意事项</span><small>${NOTES.length} 条</small></h2>
     <p class="tnote">流程讲完后，一条一条过一遍。都是规则书里写了、但最容易漏掉或吵起来的地方。点开就是答案。</p>
     <div class="tnotes">${NOTES.map(([t, a, q], i) => `<details class="tni"><summary><i>${i + 1}</i>${esc(t)}</summary><p>${line(a)}</p>${askBtn('还有疑问？问规则助手', q)}</details>`).join('')}</div>
-    <p class="tnote">注意事项里没有的，点右下角「规则」问 AI，本站资料查不到会联网找。</p>
+    <p class="tnote">注意事项里没有的，点「规则」问 AI，本站资料查不到会联网找。</p>
   </section>
   <a class="button primary big tgo" href="/">讲完了，去建房间</a>
   <h2 class="tih" id="icons">图标速查<small>点图标看解释</small></h2>
